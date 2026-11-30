@@ -182,3 +182,15 @@ footer a:hover { color: #fff; }
   .contact { padding: 32px; }
   section { padding: 64px 0; }
 }
+
+/* Botones formales */
+.btn { border-radius: 8px; font-weight: 600; letter-spacing: 0.01em; box-shadow: none !important; transform: none !important; }
+.btn-primary { background: var(--blue); }
+.btn-primary:hover { background: #1557d6; }
+.nav-links .btn-small { padding: 8px 18px; font-size: 0.9rem; }
+.nav-links .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.45); color: #fff; }
+.nav-links .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+.nav-links .btn-primary { background: #fff; color: var(--navy); border: 1px solid #fff; }
+.nav-links .btn-primary:hover { background: #e8eefc; }
+@media (max-width: 900px) { .nav-links .btn-small { padding: 7px 11px; font-size: 0.82rem; } }
+@media (max-width: 380px) { .nav-links .btn-ghost { display: inline-flex; } .brand span { display: none; } }
