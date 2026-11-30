@@ -1,292 +1,267 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="IAsparatodo: Study AI, una IA para estudiar, resolver dudas y entender temas dificiles.">
-  <meta name="theme-color" content="#0b1020">
-  <title>IAsparatodo | Una IA para cada idea</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0b1020;
-      color: #f8fafc;
-      min-height: 100vh;
-    }
-
-    header {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #26324d;
-      background: #0d1426;
-    }
-
-    .logo {
-      color: #91a2ff;
-      font-size: 25px;
-      font-weight: 800;
-      text-decoration: none;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: white;
-    }
-
-    nav a {
-      color: #d5def2;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    main {
-      width: min(1100px, 100%);
-      margin: auto;
-      padding: 75px 24px 90px;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 58px;
-    }
-
-    .tag {
-      display: inline-block;
-      color: #a5b4fc;
-      background: #171f3b;
-      border: 1px solid #303d69;
-      border-radius: 30px;
-      padding: 9px 15px;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 7vw, 68px);
-      line-height: 1.08;
-      letter-spacing: -2px;
-      margin: 25px 0 20px;
-    }
-
-    h1 span {
-      color: #929fff;
-    }
-
-    .hero p {
-      color: #aab6cc;
-      line-height: 1.8;
-      font-size: 17px;
-      max-width: 640px;
-      margin: auto;
-    }
-
-    .section-heading {
-      margin-bottom: 22px;
-      font-size: 23px;
-    }
-
-    /* Orden: Study AI | Focora | Sports AI */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    .card {
-      background: linear-gradient(150deg, #17223b, #10182b);
-      border: 1px solid #2b3958;
-      border-radius: 20px;
-      padding: 27px;
-      display: flex;
-      flex-direction: column;
-      min-height: 285px;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: #818cf8;
-    }
-
-    .icon {
-      width: 62px;
-      height: 62px;
-      display: grid;
-      place-items: center;
-      border-radius: 17px;
-      background: #232f51;
-      font-size: 32px;
-    }
-
-    .card h3 {
-      font-size: 23px;
-      margin: 23px 0 12px;
-    }
-
-    .card p {
-      color: #aab6cc;
-      font-size: 15px;
-      line-height: 1.7;
-      flex: 1;
-      margin-bottom: 23px;
-    }
-
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 13px 16px;
-      border-radius: 10px;
-      background: #6575ed;
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-      transition: background 0.2s;
-    }
-
-    .button:hover {
-      background: #7c8aff;
-    }
-
-    .button.secondary {
-      background: #202c47;
-      border: 1px solid #394866;
-    }
-
-    .button.secondary:hover {
-      background: #2b3958;
-    }
-
-    .status {
-      display: inline-block;
-      color: #c6d0e5;
-      font-size: 12px;
-      border: 1px solid #3b4965;
-      padding: 7px 10px;
-      border-radius: 20px;
-      margin-bottom: 17px;
-      align-self: flex-start;
-    }
-
-    .note {
-      color: #8998b1;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.7;
-      margin-top: 28px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px 20px;
-      border-top: 1px solid #26324d;
-      color: #8290a9;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    @media (max-width: 760px) {
-      header {
-        padding: 20px;
-      }
-
-      main {
-        padding: 55px 18px 65px;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .card {
-        min-height: 250px;
-      }
-
-      .hero p {
-        font-size: 15px;
-      }
-    }
-  </style>
-<style>
-.cards { display: flex !important; justify-content: center; }
-.cards .card { width: 100%; max-width: 420px; }
-</style>
+  <title>StudyAI · Tu compañero de estudio con inteligencia artificial | IAsparatodo</title>
+  <meta name="description" content="StudyAI es un asistente de estudio con inteligencia artificial: explica temas, corrige deberes a partir de una foto, crea cuestionarios y exámenes, esquemas e imágenes. Empieza gratis.">
+  <meta name="theme-color" content="#061344">
+  <meta property="og:title" content="StudyAI · Tu compañero de estudio con IA">
+  <meta property="og:description" content="Explicaciones claras, deberes a partir de una foto, cuestionarios, exámenes y esquemas. Empieza gratis.">
+  <meta property="og:image" content="assets/logo.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo-192.png">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-  <header>
-    <a class="logo" href="./">IA<span>sparatodo</span></a>
-    <nav>
-      <a href="#ias">Explorar IAs ↓</a>
-    </nav>
+
+  <header class="nav">
+    <div class="container">
+      <a class="brand" href="./">
+        <img src="assets/logo-192.png" alt="Logo de StudyAI">
+        <span>StudyAI<small>por IAsparatodo</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Menú principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#precios">Precios</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn-primary btn-small" href="https://studyai-render-s2n4.onrender.com">Abrir StudyAI</a>
+      </nav>
+    </div>
   </header>
 
   <main>
+    <!-- PORTADA -->
     <section class="hero">
-      <div class="tag">EL FUTURO EMPIEZA AQUÍ</div>
-      <h1>Una IA para <span>cada idea.</span></h1>
-      <p>
-        Bienvenido a IAsparatodo: tu espacio para descubrir herramientas
-        de inteligencia artificial para aprender, crear y explorar.
-      </p>
+      <div class="container">
+        <div>
+          <span class="eyebrow">Asistente de estudio con IA</span>
+          <h1>Estudia mejor, <span class="accent">entiende más</span> y llega preparado al examen.</h1>
+          <p class="lead">StudyAI te explica cualquier tema paso a paso, resuelve tus dudas, revisa tus deberes a partir de una foto y te prepara cuestionarios y exámenes de práctica. Todo en un solo sitio.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://studyai-render-s2n4.onrender.com">Empieza gratis</a>
+            <a class="btn btn-ghost" href="#funciones">Ver qué puede hacer</a>
+          </div>
+          <p class="hero-note">Sin tarjeta para el plan gratuito. Cancela tu suscripción cuando quieras.</p>
+        </div>
+        <div class="hero-art">
+          <img src="assets/logo.png" alt="Robot de StudyAI con birrete y un libro abierto">
+        </div>
+      </div>
     </section>
 
-    <section id="ias">
-      <h2 class="section-heading">
-        Explora nuestras inteligencias artificiales
-      </h2>
-
-      <div class="cards">
-
-        <!-- IZQUIERDA: STUDY AI -->
-        <article class="card">
-          <div class="icon">📚</div>
-          <h3>Study AI</h3>
-          <p>
-            Tu espacio para estudiar, resolver dudas, comprender temas
-            difíciles y aprender algo nuevo cada día.
-          </p>
-          <span class="status">Disponible para probar</span>
-          <a
-            class="button"
-            href="https://studyai-render-s2n4.onrender.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Explorar Study AI ↗
-          </a>
-        </article>
-
-
+    <!-- QUÉ ES -->
+    <section id="que-es">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Qué es StudyAI</span>
+          <h2>Un profesor particular disponible a cualquier hora</h2>
+          <p>StudyAI es una aplicación web pensada para estudiantes de ESO, Bachillerato y universidad. Le escribes como a un profesor y te responde de forma clara, adaptándose a tu nivel. Funciona en el ordenador y en el móvil, sin instalar nada.</p>
+        </div>
       </div>
+    </section>
 
-      <p class="note">
-        Study AI es una aplicación propia de IAsparatodo.
-      </p>
+    <!-- FUNCIONES -->
+    <section id="funciones" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">En qué te ayuda</span>
+          <h2>Todo lo que necesitas para estudiar</h2>
+          <p>Herramientas diseñadas para entender la materia, no solo para copiar respuestas.</p>
+        </div>
+        <div class="grid-3">
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <h3>Explicaciones claras</h3>
+            <p>Pide que te expliquen un tema, que te lo resuman o que te lo cuenten de otra forma hasta que lo entiendas.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+            <h3>Deberes con una foto</h3>
+            <p>Haz una foto a un ejercicio o a tus apuntes y StudyAI lo lee, te ayuda a resolverlo y te explica cada paso.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+            <h3>Cuestionarios y exámenes</h3>
+            <p>Genera cuestionarios y exámenes de práctica de cualquier tema, respóndelos y recibe la corrección al momento.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+            <h3>Esquemas e imágenes</h3>
+            <p>Crea esquemas, diagramas y mapas conceptuales para repasar, e imágenes para tus trabajos y presentaciones.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <h3>Información actual con fuentes</h3>
+            <p>Para temas de actualidad, StudyAI busca en internet y te muestra las fuentes para que puedas comprobarlas.</p>
+          </article>
+          <article class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4"/><path d="M8 23h8"/></svg></div>
+            <h3>Tutor por voz</h3>
+            <p>En los planes Pro y Premium puedes estudiar hablando con el tutor de StudyAI, como en una clase particular.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cómo funciona</span>
+          <h2>Empieza en menos de un minuto</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3>Crea tu cuenta</h3>
+            <p>Regístrate gratis con tu email. No hace falta tarjeta para el plan gratuito.</p>
+          </div>
+          <div class="step">
+            <h3>Pregunta lo que necesites</h3>
+            <p>Escribe tu duda, sube una foto de un ejercicio o pide un cuestionario sobre el tema que estés estudiando.</p>
+          </div>
+          <div class="step">
+            <h3>Aprende y repasa</h3>
+            <p>Tus conversaciones se guardan para que puedas volver a ellas cuando repases antes del examen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section id="precios" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Precios</span>
+          <h2>Un plan para cada estudiante</h2>
+          <p>Empieza gratis y mejora tu plan solo si lo necesitas. Sin permanencia.</p>
+        </div>
+        <div class="pricing">
+          <div class="plan">
+            <h3>Free</h3>
+            <div class="price">0 €<small> / mes</small></div>
+            <p class="desc">Para probar StudyAI y resolver dudas puntuales.</p>
+            <ul>
+              <li>150 mensajes al mes</li>
+              <li>20 búsquedas web</li>
+              <li>5 imágenes o fotos</li>
+              <li class="no">Tutor por voz</li>
+            </ul>
+            <a class="btn btn-outline" href="https://studyai-render-s2n4.onrender.com">Empezar gratis</a>
+          </div>
+          <div class="plan">
+            <h3>Pro</h3>
+            <div class="price">4,99 €<small> / mes</small></div>
+            <p class="desc">Para estudiar a diario durante el curso.</p>
+            <ul>
+              <li>1.000 mensajes al mes</li>
+              <li>100 búsquedas web</li>
+              <li>20 imágenes o fotos</li>
+              <li>Tutor por voz</li>
+            </ul>
+            <a class="btn btn-outline" href="https://studyai-render-s2n4.onrender.com">Elegir Pro</a>
+          </div>
+          <div class="plan featured">
+            <span class="badge">RECOMENDADO</span>
+            <h3>Premium</h3>
+            <div class="price">9,99 €<small> / mes</small></div>
+            <p class="desc">Para épocas de exámenes y uso intensivo.</p>
+            <ul>
+              <li>3.000 mensajes al mes</li>
+              <li>150 búsquedas web</li>
+              <li>50 imágenes o fotos</li>
+              <li>Tutor por voz</li>
+            </ul>
+            <a class="btn btn-primary" href="https://studyai-render-s2n4.onrender.com">Elegir Premium</a>
+          </div>
+        </div>
+        <p class="pricing-note">Precios con IVA incluido. Las suscripciones se renuevan cada mes y puedes cancelarlas en cualquier momento desde tu cuenta. Las fotos de deberes que subes cuentan dentro del límite de imágenes.</p>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Resolvemos tus dudas</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>¿StudyAI hace los deberes por mí?</summary>
+            <p>StudyAI está pensado para ayudarte a entender: te explica los pasos, te pone ejemplos y te propone ejercicios para practicar. Te recomendamos usarlo para aprender, no para copiar.</p>
+          </details>
+          <details>
+            <summary>¿Las respuestas son siempre correctas?</summary>
+            <p>La inteligencia artificial puede equivocarse. Usa StudyAI como apoyo y contrasta la información importante con tus apuntes, tu libro o tu profesor, sobre todo antes de un examen.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cancelar mi suscripción cuando quiera?</summary>
+            <p>Sí. Puedes cancelarla en cualquier momento desde la sección de tu plan dentro de StudyAI. Seguirás teniendo acceso hasta el final del periodo que ya hayas pagado.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se realizan los pagos?</summary>
+            <p>Los pagos se procesan de forma segura a través de Stripe. StudyAI no ve ni guarda los datos de tu tarjeta.</p>
+          </details>
+          <details>
+            <summary>¿Qué edad hay que tener para usar StudyAI?</summary>
+            <p>Debes tener al menos 14 años. Si tienes menos, necesitas el permiso de tu padre, madre o tutor legal. Para contratar un plan de pago debes ser mayor de edad o contar con su autorización.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa con mis datos y mis conversaciones?</summary>
+            <p>Solo usamos tus datos para que StudyAI funcione. No los vendemos a nadie. Puedes consultar todos los detalles en nuestra <a href="privacidad.html">Política de privacidad</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section-soft">
+      <div class="container">
+        <div class="contact">
+          <div>
+            <h2>¿Hablamos?</h2>
+            <p>Si tienes dudas, problemas con tu cuenta o tu suscripción, o quieres proponernos una idea, escríbenos. Respondemos normalmente en 1 o 2 días laborables.</p>
+          </div>
+          <div class="contact-box">
+            <p>Correo de soporte</p>
+            <a class="mail" href="mailto:support.contact.studyai@gmail.com">support.contact.studyai@gmail.com</a>
+            <p style="margin-top:16px"><a class="btn btn-primary btn-small" href="mailto:support.contact.studyai@gmail.com?subject=Consulta%20sobre%20StudyAI">Enviar un correo</a></p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 IAsparatodo · Tu mundo de inteligencia artificial</p>
-    <p>Un proyecto independiente para descubrir nuevas herramientas.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="./"><img src="assets/logo-192.png" alt=""><span>StudyAI<small>por IAsparatodo</small></span></a>
+          <p style="margin-top:12px">Un asistente de estudio con inteligencia artificial para aprender mejor, a tu ritmo.</p>
+        </div>
+        <div>
+          <h4>Producto</h4>
+          <a href="https://studyai-render-s2n4.onrender.com">Abrir StudyAI</a>
+          <a href="#funciones">Funciones</a>
+          <a href="#precios">Precios</a>
+          <a href="#preguntas">Preguntas frecuentes</a>
+        </div>
+        <div>
+          <h4>Legal y contacto</h4>
+          <a href="privacidad.html">Política de privacidad</a>
+          <a href="terminos.html">Términos y condiciones</a>
+          <a href="cookies.html">Política de cookies</a>
+          <a href="mailto:support.contact.studyai@gmail.com">support.contact.studyai@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 IAsparatodo · StudyAI. Todos los derechos reservados.</span>
+        <span>Hecho en España</span>
+      </div>
+    </div>
   </footer>
+
 </body>
 </html>
-
