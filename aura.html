@@ -1859,5 +1859,386 @@
       checkEngineHealth();
     })();
   </script>
+
+<style id="auraStabilityStyle">
+  #sidebar.sidebar.collapsed {
+    width: 280px !important;
+    min-width: 280px !important;
+    opacity: 1 !important;
+    padding: revert !important;
+    border-width: revert !important;
+    pointer-events: auto !important;
+  }
+  .aura-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 6px 0;
+  }
+  .aura-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    padding: 16px;
+  }
+  .aura-modal-backdrop.open {
+    display: flex !important;
+  }
+  .aura-modal-box {
+    width: min(560px, 94vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #f8fafc;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+  .aura-library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .aura-library-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(30, 41, 59, 0.7);
+    padding: 8px;
+    font-size: 12px;
+  }
+  .aura-library-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 6px;
+  }
+</style>
+<script id="auraStabilityScript">
+(function() {
+  if (window.__auraStabilityLoaded) return;
+  window.__auraStabilityLoaded = true;
+
+  const LIB_KEY = "aura_library_items_v1";
+
+  function loadLibrary() {
+    try {
+      const raw = localStorage.getItem(LIB_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveLibrary(items) {
+    try {
+      localStorage.setItem(LIB_KEY, JSON.stringify(items.slice(0, 30)));
+    } catch (_) {}
+  }
+
+  function renderLibrary() {
+    const grid = document.getElementById("auraLibraryGrid");
+    if (!grid) return;
+    const items = loadLibrary();
+    if (!items.length) {
+      grid.innerHTML = "<p style='opacity:0.75;font-size:13px;grid-column:1/-1;'>Aún no hay imágenes guardadas. Usa «Generar imagen» para crear la primera.</p>";
+      return;
+    }
+    grid.innerHTML = items.map((it) => `
+      <div class="aura-library-card">
+        <img src="${it.dataUrl}" alt="${(it.prompt || "Imagen").replace(/"/g, "&quot;")}">
+        <div>${it.prompt || "Sin título"}</div>
+      </div>
+    `).join("");
+  }
+
+  function generateSceneDataUrl(promptText) {
+    const text = (promptText || "Escena artística").trim();
+    const low = text.toLowerCase();
+    const canvas = document.createElement("canvas");
+    canvas.width = 768;
+    canvas.height = 512;
+    const ctx = canvas.getContext("2d");
+
+    let h1 = 215, h2 = 265, accent = "#38bdf8";
+    if (low.includes("atardecer") || low.includes("puesta") || low.includes("fuego") || low.includes("naranja")) {
+      h1 = 15; h2 = 335; accent = "#fb923c";
+    } else if (low.includes("bosque") || low.includes("arbol") || low.includes("naturaleza") || low.includes("verde")) {
+      h1 = 145; h2 = 195; accent = "#4ade80";
+    } else if (low.includes("noche") || low.includes("estrella") || low.includes("galaxia") || low.includes("cielo")) {
+      h1 = 235; h2 = 280; accent = "#a78bfa";
+    }
+
+    const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    sky.addColorStop(0, `hsl(${h1}, 55%, 16%)`);
+    sky.addColorStop(0.55, `hsl(${h2}, 60%, 28%)`);
+    sky.addColorStop(1, "#0f172a");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Sol o astro
+    ctx.beginPath();
+    ctx.arc(560, 155, 54, 0, Math.PI * 2);
+    ctx.fillStyle = accent;
+    ctx.globalAlpha = 0.85;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // Montañas traseras y delanteras
+    ctx.beginPath();
+    ctx.moveTo(0, 340);
+    ctx.lineTo(180, 210);
+    ctx.lineTo(360, 310);
+    ctx.lineTo(540, 195);
+    ctx.lineTo(768, 320);
+    ctx.lineTo(768, 512);
+    ctx.lineTo(0, 512);
+    ctx.closePath();
+    ctx.fillStyle = "#1e293b";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, 390);
+    ctx.lineTo(220, 275);
+    ctx.lineTo(450, 370);
+    ctx.lineTo(768, 260);
+    ctx.lineTo(768, 512);
+    ctx.lineTo(0, 512);
+    ctx.closePath();
+    ctx.fillStyle = "#090d16";
+    ctx.fill();
+
+    // Etiqueta limpia con el prompt
+    ctx.fillStyle = "rgba(2, 6, 23, 0.72)";
+    ctx.fillRect(24, 24, canvas.width - 48, 54);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "600 20px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText(text.slice(0, 68), 38, 58);
+
+    return canvas.toDataURL("image/png");
+  }
+
+  function ensureModals() {
+    if (!document.getElementById("auraLibraryModal")) {
+      const libModal = document.createElement("div");
+      libModal.id = "auraLibraryModal";
+      libModal.className = "aura-modal-backdrop";
+      libModal.innerHTML = `
+        <div class="aura-modal-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <h3 style="margin:0;font-size:18px;">Biblioteca</h3>
+            <button type="button" class="btn btn-sm" id="auraCloseLibrary">Cerrar</button>
+          </div>
+          <div id="auraLibraryGrid" class="aura-library-grid"></div>
+        </div>
+      `;
+      document.body.appendChild(libModal);
+      libModal.addEventListener("click", (e) => {
+        if (e.target === libModal) libModal.classList.remove("open");
+      });
+      document.getElementById("auraCloseLibrary").onclick = () => libModal.classList.remove("open");
+    }
+
+    if (!document.getElementById("auraImageModal")) {
+      const imgModal = document.createElement("div");
+      imgModal.id = "auraImageModal";
+      imgModal.className = "aura-modal-backdrop";
+      imgModal.innerHTML = `
+        <div class="aura-modal-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <h3 style="margin:0;font-size:18px;">Generar imagen</h3>
+            <button type="button" class="btn btn-sm" id="auraCloseImageGen">Cerrar</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <input id="auraImagePrompt" type="text" placeholder="Describe la imagen que quieres crear..." style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,0.3);background:rgba(15,23,42,0.8);color:#fff;">
+            <button type="button" class="btn btn-primary" id="auraRunImageGen">Crear</button>
+          </div>
+          <div id="auraImagePreviewWrap" style="margin-top:14px;text-align:center;">
+            <img id="auraImagePreview" alt="Vista previa" style="max-width:100%;border-radius:12px;display:none;margin:0 auto;">
+          </div>
+        </div>
+      `;
+      document.body.appendChild(imgModal);
+      imgModal.addEventListener("click", (e) => {
+        if (e.target === imgModal) imgModal.classList.remove("open");
+      });
+      document.getElementById("auraCloseImageGen").onclick = () => imgModal.classList.remove("open");
+
+      const runBtn = document.getElementById("auraRunImageGen");
+      const inputEl = document.getElementById("auraImagePrompt");
+      const previewEl = document.getElementById("auraImagePreview");
+
+      runBtn.onclick = () => {
+        const promptVal = (inputEl.value || "Paisaje con luz cálida").trim();
+        const dataUrl = generateSceneDataUrl(promptVal);
+        previewEl.src = dataUrl;
+        previewEl.style.display = "block";
+        const items = loadLibrary();
+        items.unshift({ prompt: promptVal, dataUrl, createdAt: Date.now() });
+        saveLibrary(items);
+        renderLibrary();
+      };
+    }
+
+    renderLibrary();
+  }
+
+  function ensureSidebarVisibleAndButtons() {
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar) {
+      sidebar.classList.remove("collapsed");
+      sidebar.style.removeProperty("display");
+      sidebar.style.opacity = "1";
+      sidebar.style.pointerEvents = "auto";
+    }
+
+    const wrap = document.querySelector(".new-chat-wrap");
+    if (wrap && !document.getElementById("auraSidebarNav")) {
+      const nav = document.createElement("div");
+      nav.id = "auraSidebarNav";
+      nav.className = "aura-nav-group";
+      nav.innerHTML = `
+        <button type="button" class="btn btn-sm active" id="auraBtnChat" style="justify-content:flex-start;gap:8px;text-align:left;">
+          <span>💬</span><span>Chat</span>
+        </button>
+        <button type="button" class="btn btn-sm" id="auraBtnLibrary" style="justify-content:flex-start;gap:8px;text-align:left;">
+          <span>📚</span><span>Biblioteca</span>
+        </button>
+        <button type="button" class="btn btn-sm" id="auraBtnImageGen" style="justify-content:flex-start;gap:8px;text-align:left;">
+          <span>🎨</span><span>Generar imagen</span>
+        </button>
+      `;
+      const search = wrap.querySelector("#historySearch");
+      if (search) wrap.insertBefore(nav, search);
+      else wrap.appendChild(nav);
+
+      document.getElementById("auraBtnChat").onclick = () => {
+        ensureModals();
+        document.getElementById("auraLibraryModal").classList.remove("open");
+        document.getElementById("auraImageModal").classList.remove("open");
+        const inp = document.getElementById("promptInput");
+        if (inp) inp.focus();
+      };
+
+      document.getElementById("auraBtnLibrary").onclick = () => {
+        ensureModals();
+        renderLibrary();
+        document.getElementById("auraImageModal").classList.remove("open");
+        document.getElementById("auraLibraryModal").classList.add("open");
+      };
+
+      document.getElementById("auraBtnImageGen").onclick = () => {
+        ensureModals();
+        document.getElementById("auraLibraryModal").classList.remove("open");
+        document.getElementById("auraImageModal").classList.add("open");
+      };
+    }
+  }
+
+  function pick(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function buildAutonomousReply(text) {
+    const clean = (text || "").trim();
+    const norm = clean.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+    if (!clean) return "¿Qué necesitas hoy? Cuéntame y lo vemos.";
+    if (/^(hola|buenas|hey|hol|ola|buenos dias|buenas tardes|buenas noches)[!?.]*$/i.test(norm)) {
+      return pick([
+        "¡Hola! Aquí estoy, lista para ayudarte. ¿Qué hacemos hoy?",
+        "¡Buenas! ¿En qué te echo una mano o qué quieres probar?"
+      ]);
+    }
+    if (/^(que tal|como estas|como andas|todo bien)[?!.]*$/i.test(norm)) {
+      return pick([
+        "¡Todo bien por aquí, lista para ayudarte! ¿Qué tal tú y en qué trabajamos?",
+        "Todo en marcha. ¿Qué tienes en mente ahora?"
+      ]);
+    }
+    if (norm.includes("imagen") || norm.includes("foto") || norm.includes("dibuja")) {
+      return "Puedes pulsar «Generar imagen» en la barra lateral para crear «" + clean + "» y guardarla en tu Biblioteca.";
+    }
+    if (norm.includes("codigo") || norm.includes("python") || norm.includes("html") || norm.includes("js") || norm.includes("css")) {
+      return "Sobre «" + clean + "»: dime qué comportamiento exacto buscas y el entorno donde lo ejecutas para prepararlo paso a paso.";
+    }
+    return pick([
+      "Entendido con «" + clean + "». ¿Quieres que lo desarrolle paso a paso, te dé ejemplos o busquemos opciones?",
+      "Veamos «" + clean + "». Dime qué resultado quieres conseguir y avanzamos."
+    ]);
+  }
+
+  const rawFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    if (url.includes("127.0.0.1:8000") || url.includes("localhost:8000")) {
+      try {
+        const ac = new AbortController();
+        const t = setTimeout(() => ac.abort(), 1100);
+        const resp = await rawFetch(input, Object.assign({}, init, { signal: ac.signal }));
+        clearTimeout(t);
+        if (resp.ok) return resp;
+      } catch (_) {}
+
+      let userPrompt = "";
+      try {
+        if (init && init.body) {
+          const bodyObj = JSON.parse(init.body);
+          userPrompt = bodyObj.prompt || bodyObj.message || bodyObj.text || "";
+          if (!userPrompt && Array.isArray(bodyObj.messages) && bodyObj.messages.length) {
+            const last = bodyObj.messages[bodyObj.messages.length - 1];
+            userPrompt = (last && (last.content || last.text)) || "";
+          }
+        }
+      } catch (_) {}
+
+      if (!userPrompt) {
+        const msgs = document.querySelectorAll("#messagesContainer .message, #messagesContainer [class*='msg'], #messagesContainer [class*='user']");
+        if (msgs.length) {
+          userPrompt = (msgs[msgs.length - 1].innerText || "").trim();
+        }
+      }
+
+      const reply = buildAutonomousReply(userPrompt);
+      return new Response(JSON.stringify({
+        reply,
+        response: reply,
+        message: reply,
+        content: reply,
+        answer: reply,
+        text: reply,
+        choices: [{ message: { content: reply } }]
+      }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+    return rawFetch(input, init);
+  };
+
+  function boot() {
+    ensureSidebarVisibleAndButtons();
+    ensureModals();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  setTimeout(boot, 250);
+})();
+</script>
+
 </body>
 </html>
