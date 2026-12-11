@@ -1859,5 +1859,59 @@
       checkEngineHealth();
     })();
   </script>
+
+<style>
+  #libraryModal.modal-backdrop,
+  #imageGenModal.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(3, 7, 18, 0.72);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+  }
+  #libraryModal.modal-backdrop.open,
+  #imageGenModal.modal-backdrop.open {
+    display: flex !important;
+  }
+</style>
+<script>
+(function() {
+  function wireAuraModals() {
+    const libBtn = document.getElementById("btnOpenLibrary");
+    const imgBtn = document.getElementById("btnOpenImageGen");
+    const libModal = document.getElementById("libraryModal");
+    const imgModal = document.getElementById("imageGenModal");
+    const closeLib = document.getElementById("btnCloseLibrary");
+    const closeImg = document.getElementById("btnCloseImageGen");
+
+    if (libBtn && libModal) {
+      libBtn.onclick = (e) => {
+        e.preventDefault();
+        if (imgModal) imgModal.classList.remove("open");
+        libModal.classList.add("open");
+      };
+    }
+    if (imgBtn && imgModal) {
+      imgBtn.onclick = (e) => {
+        e.preventDefault();
+        if (libModal) libModal.classList.remove("open");
+        imgModal.classList.add("open");
+      };
+    }
+    if (closeLib && libModal) {
+      closeLib.onclick = () => libModal.classList.remove("open");
+    }
+    if (closeImg && imgModal) {
+      closeImg.onclick = () => imgModal.classList.remove("open");
+    }
+  }
+  document.addEventListener("DOMContentLoaded", wireAuraModals);
+  setTimeout(wireAuraModals, 300);
+})();
+</script>
+
 </body>
 </html>
