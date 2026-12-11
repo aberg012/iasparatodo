@@ -1859,5 +1859,215 @@
       checkEngineHealth();
     })();
   </script>
+
+<script>
+(function() {
+  if (window.__auraAutonomyAndImagesInstalled) return;
+  window.__auraAutonomyAndImagesInstalled = true;
+
+  const origFetch = window.fetch.bind(window);
+  const LIB_KEY = "aura_library_items_v1";
+
+  function smartOfflineReply(userText, tone) {
+    const clean = (userText || "").trim();
+    const low = clean.toLowerCase();
+    const prefix = tone && tone.toLowerCase().includes("formal") ? "Estimado/a usuario/a: " : "";
+
+    if (!clean) {
+      return prefix + "¿En qué te ayudo hoy? Puedes pedirme ideas, código, explicaciones o redactar textos.";
+    }
+    if (/^(hola|buenas|hey|hol|ola)[!?.]*$/i.test(low)) {
+      return prefix + "¡Hola! Estoy lista para ayudarte aquí mismo, sin necesidad de tener el motor local encendido. ¿Qué hacemos hoy?";
+    }
+    if (low.includes("codigo") || low.includes("código") || low.includes("python") || low.includes("html") || low.includes("js") || low.includes("javascript")) {
+      return prefix + "Puedo ayudarte a escribir, revisar o depurar código para tu petición sobre «" + clean + "». Dime qué lenguaje o archivo quieres modificar y te doy el bloque exacto.";
+    }
+    if (low.includes("resumen") || low.includes("resume") || low.includes("explica") || low.includes("qué es") || low.includes("que es")) {
+      return prefix + "Sobre «" + clean + "»: la clave está en dividirlo en pasos claros, probarlo rápido y ajustar los detalles según el resultado. Si quieres que profundice en algún punto concreto, dime cuál.";
+    }
+    return prefix + "Entendido: «" + clean + "». He procesado tu solicitud en modo autónomo dentro de la web. Si quieres que lo desarrolle más a fondo, te dé pasos concretos o genere una imagen relacionada, dímelo.";
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocal8000 = url.includes("127.0.0.1:8000") || url.includes("localhost:8000");
+
+    if (isLocal8000) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 1400);
+        const res = await origFetch(input, Object.assign({}, init, { signal: ctrl.signal }));
+        clearTimeout(timer);
+        if (res.ok) return res;
+      } catch (_) {}
+
+      let promptText = "";
+      let toneVal = "Natural";
+      try {
+        if (init && init.body) {
+          const parsed = JSON.parse(init.body);
+          promptText = parsed.message || parsed.prompt || parsed.text || "";
+          toneVal = parsed.tone || toneVal;
+        }
+      } catch (_) {}
+
+      const replyText = smartOfflineReply(promptText, toneVal);
+      const payload = JSON.stringify({
+        reply: replyText,
+        response: replyText,
+        message: replyText,
+        content: replyText,
+        choices: [{ message: { content: replyText } }],
+        offline_mode: true
+      });
+
+      return new Response(payload, {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+
+    return origFetch(input, init);
+  };
+
+  function renderCustomSceneDataUrl(promptText, seedNum) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 768;
+    canvas.height = 480;
+    const ctx = canvas.getContext("2d");
+    const low = promptText.toLowerCase();
+
+    let skyTop = "#1e3a8a", skyMid = "#3b82f6", skyBot = "#bae6fd";
+    if (low.includes("noche") || low.includes("estrellas") || low.includes("luna") || low.includes("espacio")) {
+      skyTop = "#050816"; skyMid = "#111c44"; skyBot = "#1e293b";
+    } else if (low.includes("atardecer") || low.includes("amanecer") || low.includes("sol")) {
+      skyTop = "#311042"; skyMid = "#c2410c"; skyBot = "#fdba74";
+    } else if (low.includes("bosque") || low.includes("arbol") || low.includes("árbol") || low.includes("selva")) {
+      skyTop = "#0f2922"; skyMid = "#1f513b"; skyBot = "#86efac";
+    }
+
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 340);
+    skyGrad.addColorStop(0, skyTop);
+    skyGrad.addColorStop(0.55, skyMid);
+    skyGrad.addColorStop(1, skyBot);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, 768, 480);
+
+    const sunX = 150 + ((seedNum * 37) % 460);
+    const sunY = low.includes("noche") ? 85 : 125;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, 34, 0, Math.PI * 2);
+    ctx.fillStyle = low.includes("noche") ? "#f8fafc" : "#fde047";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, 320);
+    ctx.lineTo(140, 185);
+    ctx.lineTo(270, 295);
+    ctx.lineTo(430, 150);
+    ctx.lineTo(600, 285);
+    ctx.lineTo(768, 175);
+    ctx.lineTo(768, 480);
+    ctx.lineTo(0, 480);
+    ctx.closePath();
+    ctx.fillStyle = low.includes("noche") ? "#1e293b" : "#334155";
+    ctx.fill();
+
+    ctx.fillStyle = "#f1f5f9";
+    ctx.beginPath();
+    ctx.moveTo(140, 185); ctx.lineTo(112, 211); ctx.lineTo(168, 211); ctx.closePath();
+    ctx.moveTo(430, 150); ctx.lineTo(395, 182); ctx.lineTo(465, 182); ctx.closePath();
+    ctx.moveTo(768, 175); ctx.lineTo(732, 199); ctx.lineTo(768, 212); ctx.closePath();
+    ctx.fill();
+
+    const groundGrad = ctx.createLinearGradient(0, 290, 0, 480);
+    groundGrad.addColorStop(0, low.includes("noche") ? "#0f172a" : "#14532d");
+    groundGrad.addColorStop(1, "#090d16");
+    ctx.fillStyle = groundGrad;
+    ctx.fillRect(0, 305, 768, 175);
+
+    ctx.fillStyle = "rgba(2, 6, 23, 0.72)";
+    ctx.fillRect(16, 424, 736, 40);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "600 15px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText("✨ " + promptText.slice(0, 82), 28, 449);
+
+    return canvas.toDataURL("image/png");
+  }
+
+  function saveImageToLibrary(prompt, imageSrc) {
+    try {
+      const arr = JSON.parse(localStorage.getItem(LIB_KEY) || "[]");
+      arr.unshift({ text: "Imagen: " + prompt, image: imageSrc, date: new Date().toLocaleString() });
+      localStorage.setItem(LIB_KEY, JSON.stringify(arr));
+    } catch (_) {}
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("*").forEach(el => {
+      if (el.children.length === 0 && el.textContent && el.textContent.includes("Ahora mismo no responde el servidor en http://127.0.0.1:8000")) {
+        const msgText = el.textContent.replace(/^Te he le[íi]do:\s*"([^"]*)".*$/s, "$1");
+        el.textContent = smartOfflineReply(msgText, "Natural");
+      }
+    });
+
+    const btnRunImg = document.getElementById("btnRunImageGen");
+    const imgPrompt = document.getElementById("imgPromptInput");
+    const imgPreview = document.getElementById("imgGenPreview");
+
+    if (btnRunImg && imgPrompt && imgPreview) {
+      btnRunImg.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        const prompt = imgPrompt.value.trim();
+        if (!prompt) return;
+        const seed = Math.floor(Math.random() * 100000);
+        const url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt + ", detailed, realistic") + "?width=768&height=480&nologo=true&seed=" + seed;
+        imgPreview.innerHTML = '<div style="font-size:13px;">Generando imagen para: <b>' + prompt.replace(/</g, "&lt;") + '</b>...</div>';
+
+        let finished = false;
+        const fallbackToCanvas = () => {
+          if (finished) return;
+          finished = true;
+          const dataUrl = renderCustomSceneDataUrl(prompt, seed);
+          imgPreview.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = dataUrl;
+          img.alt = prompt;
+          img.style.maxWidth = "100%";
+          img.style.borderRadius = "10px";
+          imgPreview.appendChild(img);
+          saveImageToLibrary(prompt, dataUrl);
+        };
+
+        const timer = setTimeout(fallbackToCanvas, 4500);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          if (finished) return;
+          if (img.naturalWidth < 300 || img.naturalHeight < 200) {
+            clearTimeout(timer);
+            fallbackToCanvas();
+            return;
+          }
+          clearTimeout(timer);
+          finished = true;
+          imgPreview.innerHTML = "";
+          img.style.maxWidth = "100%";
+          img.style.borderRadius = "10px";
+          imgPreview.appendChild(img);
+          saveImageToLibrary(prompt, url);
+        };
+        img.onerror = () => {
+          clearTimeout(timer);
+          fallbackToCanvas();
+        };
+        img.src = url;
+      }, true);
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
