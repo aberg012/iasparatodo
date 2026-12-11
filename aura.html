@@ -1859,5 +1859,258 @@
       checkEngineHealth();
     })();
   </script>
+
+<script id="auraRealisticSceneV4">
+(function() {
+  const LIB_KEY = "aura_library_items_v1";
+
+  function readLib() {
+    try {
+      const d = JSON.parse(localStorage.getItem(LIB_KEY) || "[]");
+      return Array.isArray(d) ? d : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function writeLib(list) {
+    try {
+      localStorage.setItem(LIB_KEY, JSON.stringify(list.slice(0, 30)));
+    } catch (_) {}
+  }
+
+  function paintLib() {
+    const grid = document.getElementById("auraLibraryGrid");
+    if (!grid) return;
+    const items = readLib();
+    if (!items.length) {
+      grid.innerHTML = "<p style='opacity:0.75;font-size:13px;grid-column:1/-1;'>Aún no hay imágenes guardadas.</p>";
+      return;
+    }
+    grid.innerHTML = items.map((item) => `
+      <div class="aura-library-card">
+        <img src="${item.dataUrl}" alt="${(item.prompt || "Imagen").replace(/"/g, "&quot;")}">
+        <div>${item.prompt || "Imagen generada"}</div>
+      </div>
+    `).join("");
+  }
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h) || 1;
+  }
+
+  function nextRand(stateObj) {
+    stateObj.s = (Math.imul(stateObj.s, 1664525) + 1013904223) >>> 0;
+    return stateObj.s / 4294967296;
+  }
+
+  function ridgeHeight(x, w, baseY, amp, seed) {
+    const nx = x / w;
+    return baseY
+      - Math.sin(nx * Math.PI * 2.3 + seed * 0.01) * amp * 0.55
+      - Math.cos(nx * Math.PI * 5.1 + seed * 0.03) * amp * 0.28
+      - Math.sin(nx * Math.PI * 11.7 + seed * 0.07) * amp * 0.14;
+  }
+
+  function drawMountainLayer(ctx, w, h, baseY, amp, seed, fillDark, fillLight, hasSnow) {
+    const pts = [];
+    for (let x = 0; x <= w; x += 8) {
+      pts.push({ x, y: ridgeHeight(x, w, baseY, amp, seed) });
+    }
+    ctx.beginPath();
+    ctx.moveTo(0, h);
+    pts.forEach((pt) => ctx.lineTo(pt.x, pt.y));
+    ctx.lineTo(w, h);
+    ctx.closePath();
+
+    const grad = ctx.createLinearGradient(0, baseY - amp, 0, h);
+    grad.addColorStop(0, fillLight);
+    grad.addColorStop(1, fillDark);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    if (hasSnow) {
+      ctx.save();
+      ctx.beginPath();
+      pts.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      for (let i = pts.length - 1; i >= 0; i--) {
+        ctx.lineTo(pts[i].x, pts[i].y + amp * 0.34);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "rgba(226, 232, 240, 0.22)";
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function renderDetailedScene(promptText) {
+    const text = (promptText || "Paisaje").trim();
+    const low = text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const rng = { s: hashSeed(text) };
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 960;
+    canvas.height = 600;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+
+    const isNight = low.includes("estrella") || low.includes("noche") || low.includes("galaxia") || low.includes("via lactea") || low.includes("luna");
+    const isSunset = low.includes("atardecer") || low.includes("puesta") || low.includes("amanecer") || low.includes("naranja");
+    const isForest = low.includes("bosque") || low.includes("arbol") || low.includes("pino") || low.includes("selva");
+
+    // 1. Cielo degradado
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+    if (isNight) {
+      sky.addColorStop(0, "#030612");
+      sky.addColorStop(0.45, "#0b1530");
+      sky.addColorStop(0.82, "#192347");
+      sky.addColorStop(1, "#27244c");
+    } else if (isSunset) {
+      sky.addColorStop(0, "#17183b");
+      sky.addColorStop(0.38, "#6d1b4b");
+      sky.addColorStop(0.72, "#d9483b");
+      sky.addColorStop(1, "#f6a64d");
+    } else if (isForest) {
+      sky.addColorStop(0, "#0a1f1c");
+      sky.addColorStop(0.55, "#134237");
+      sky.addColorStop(1, "#2a6f59");
+    } else {
+      sky.addColorStop(0, "#0c1b33");
+      sky.addColorStop(0.5, "#1d4ed8");
+      sky.addColorStop(1, "#7dd3fc");
+    }
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. Banda suave de Vía Láctea y estrellas si es escena nocturna o de cielo
+    if (isNight || low.includes("cielo")) {
+      ctx.save();
+      ctx.translate(w * 0.52, h * 0.24);
+      ctx.rotate(-0.42);
+      const band = ctx.createRadialGradient(0, 0, 20, 0, 0, w * 0.55);
+      band.addColorStop(0, "rgba(186, 210, 255, 0.14)");
+      band.addColorStop(0.5, "rgba(139, 92, 246, 0.06)");
+      band.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = band;
+      ctx.fillRect(-w, -180, w * 2, 360);
+      ctx.restore();
+
+      const starCount = isNight ? 240 : 60;
+      for (let i = 0; i < starCount; i++) {
+        const sx = nextRand(rng) * w;
+        const sy = nextRand(rng) * (h * 0.62);
+        const r = nextRand(rng) < 0.12 ? 2.1 : (nextRand(rng) < 0.4 ? 1.35 : 0.8);
+        const alpha = 0.35 + nextRand(rng) * 0.65;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fillStyle = nextRand(rng) < 0.2 ? `rgba(254, 240, 138, ${alpha})` : `rgba(248, 250, 252, ${alpha})`;
+        ctx.fill();
+      }
+    }
+
+    // 3. Halo y astro principal
+    const ax = isSunset ? w * 0.52 : w * 0.74;
+    const ay = isSunset ? h * 0.44 : h * 0.21;
+    const ar = isNight ? 28 : 42;
+    const halo = ctx.createRadialGradient(ax, ay, ar * 0.4, ax, ay, ar * 4.5);
+    if (isNight) {
+      halo.addColorStop(0, "rgba(254, 249, 195, 0.45)");
+      halo.addColorStop(1, "rgba(254, 249, 195, 0)");
+    } else if (isSunset) {
+      halo.addColorStop(0, "rgba(253, 224, 71, 0.7)");
+      halo.addColorStop(0.45, "rgba(251, 146, 60, 0.25)");
+      halo.addColorStop(1, "rgba(251, 146, 60, 0)");
+    } else {
+      halo.addColorStop(0, "rgba(255, 255, 255, 0.55)");
+      halo.addColorStop(1, "rgba(255, 255, 255, 0)");
+    }
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(ax, ay, ar * 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(ax, ay, ar, 0, Math.PI * 2);
+    ctx.fillStyle = isNight ? "#fefce8" : (isSunset ? "#fde047" : "#f0f9ff");
+    ctx.fill();
+
+    // 4. Capas de montañas con relieve y nieve sutil
+    drawMountainLayer(
+      ctx, w, h, h * 0.56, 120, hashSeed(text + "_1"),
+      "#111827", isSunset ? "#4c1d3d" : "#273549", low.includes("nieve") || low.includes("montana")
+    );
+    drawMountainLayer(
+      ctx, w, h, h * 0.66, 95, hashSeed(text + "_2"),
+      "#090d16", isSunset ? "#2a1226" : "#162032", false
+    );
+
+    // 5. Siluetas de árboles en primer plano si hay montaña, bosque o naturaleza
+    if (low.includes("bosque") || low.includes("arbol") || low.includes("montana") || low.includes("paisaje") || isForest) {
+      for (let tx = 12; tx < w - 12; tx += 18) {
+        const groundY = ridgeHeight(tx, w, h * 0.78, 36, hashSeed(text + "_3"));
+        const th = 22 + nextRand(rng) * 34;
+        const tw = th * 0.42;
+        ctx.fillStyle = "#05080f";
+        ctx.beginPath();
+        ctx.moveTo(tx, groundY - th);
+        ctx.lineTo(tx - tw, groundY);
+        ctx.lineTo(tx + tw, groundY);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // 6. Valle / primer plano oscuro
+    const fgGrad = ctx.createLinearGradient(0, h * 0.74, 0, h);
+    fgGrad.addColorStop(0, "#0b111e");
+    fgGrad.addColorStop(1, "#03050a");
+    ctx.fillStyle = fgGrad;
+    ctx.fillRect(0, h * 0.82, w, h * 0.18);
+
+    return canvas.toDataURL("image/png");
+  }
+
+  function wireRealisticGen() {
+    const runBtn = document.getElementById("auraRunImageGen");
+    const inputEl = document.getElementById("auraImagePrompt");
+    const previewEl = document.getElementById("auraImagePreview");
+    const libBtn = document.getElementById("auraBtnLibrary");
+
+    if (runBtn && inputEl && previewEl) {
+      runBtn.onclick = () => {
+        const promptVal = (inputEl.value || "Cielo con montaña y estrellas").trim();
+        const dataUrl = renderDetailedScene(promptVal);
+        previewEl.src = dataUrl;
+        previewEl.style.display = "block";
+        const items = readLib();
+        items.unshift({ prompt: promptVal, dataUrl, createdAt: Date.now() });
+        writeLib(items);
+        paintLib();
+      };
+    }
+    if (libBtn) {
+      libBtn.addEventListener("click", paintLib);
+    }
+    paintLib();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wireRealisticGen);
+  } else {
+    wireRealisticGen();
+  }
+  setTimeout(wireRealisticGen, 250);
+})();
+</script>
+
 </body>
 </html>
