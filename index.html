@@ -3,31 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StudyAI · Tu compañero de estudio con inteligencia artificial | IAsparatodo</title>
-  <meta name="description" content="StudyAI es un asistente de estudio con inteligencia artificial: explica temas, corrige deberes a partir de una foto, crea cuestionarios y exámenes, esquemas e imágenes. Empieza gratis.">
+  <title>IAsparatodo · StudyAI y Aura, inteligencia artificial para estudiar y aprender</title>
+  <meta name="description" content="IAsparatodo reúne dos inteligencias artificiales: StudyAI, tu compañero de estudio con exámenes, agenda y repaso inteligente, y Aura, la IA gratuita para resolver cualquier duda.">
   <meta name="theme-color" content="#061344">
-  <meta property="og:title" content="StudyAI · Tu compañero de estudio con IA">
-  <meta property="og:description" content="Explicaciones claras, deberes a partir de una foto, cuestionarios, exámenes y esquemas. Empieza gratis.">
+  <meta property="og:title" content="IAsparatodo · StudyAI y Aura">
+  <meta property="og:description" content="StudyAI para estudiar y organizarte, y Aura para resolver cualquier duda. Empieza gratis.">
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/logo-192.png">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* IAsparatodo: estilos propios de la portada */
+    .brand-iapt { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.2rem; letter-spacing: .01em; line-height: 1.1; }
+    .brand-iapt b { color: var(--cyan); font-weight: 800; }
+    .brand-iapt small { display: block; font-weight: 500; font-size: .72rem; color: #9fb0d9; letter-spacing: .02em; }
+    .hero-products { display: grid; gap: 16px; }
+    .hp-card { display: flex; gap: 16px; align-items: center; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: #fff; text-decoration: none; }
+    .hp-card:hover { background: rgba(255,255,255,.1); }
+    .hp-card img, .hp-card .hp-ico { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+    .hp-card .hp-ico { display: grid; place-items: center; background: #FBF8F2; color: #C2562F; }
+    .hp-card .hp-ico svg { width: 30px; height: 30px; }
+    .hp-card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+    .hp-card p { margin: 0; color: #c9d4f0; font-size: .93rem; line-height: 1.45; }
+    .hp-card .hp-tag { display: inline-block; margin-left: 6px; font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(34,211,238,.18); color: var(--cyan); vertical-align: middle; }
+    .ias-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .ia-card { border-radius: 20px; padding: 32px; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .ia-card .ia-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .ia-card .ia-top img, .ia-card .ia-top .ia-ico { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+    .ia-card .ia-top .ia-ico { display: grid; place-items: center; background: #F6F1E7; color: #C2562F; border: 1px solid #E0D5BF; }
+    .ia-card .ia-top .ia-ico svg { width: 28px; height: 28px; }
+    .ia-card h3 { margin: 0; font-size: 1.45rem; }
+    .ia-card .ia-sub { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+    .ia-card > p { color: #2b3346; margin: 0 0 14px; }
+    .ia-card ul { margin: 0 0 24px; padding-left: 20px; color: #2b3346; line-height: 1.75; flex: 1; }
+    .ia-card .ia-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .ia-card.aura { background: #FBF8F2; border-color: #E0D5BF; }
+    .ia-card.aura h3 { font-family: ui-serif, Georgia, "Times New Roman", serif; }
+    .btn-aura { background: #C2562F; color: #fff; }
+    .btn-aura:hover { background: #A84623; }
+    .btn-line { color: var(--navy); border: 1px solid var(--line); background: #fff; }
+    #aura-detalle { background: #F6F1E7; }
+    #aura-detalle .aura-wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    #aura-detalle .eyebrow { color: #C2562F; }
+    #aura-detalle h2 { font-family: ui-serif, Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 12px; line-height: 1.2; color: #2B2620; }
+    #aura-detalle p, #aura-detalle li { color: #4a4237; }
+    #aura-detalle ul { margin: 14px 0 24px; padding-left: 20px; line-height: 1.75; }
+    #aura-detalle .aura-demo { border: 1px solid #E0D5BF; border-radius: 16px; padding: 20px; background: #FBF8F2; color: #2B2620; font-family: ui-serif, Georgia, serif; box-shadow: 0 10px 30px rgba(43,38,32,.08); }
+    #aura-detalle .aura-demo .q { font-family: system-ui, sans-serif; font-size: 13px; color: #685F51; border-left: 2px solid #CBB998; padding: 2px 10px; margin-bottom: 14px; }
+    #aura-detalle .aura-demo .r { border-left: 2px solid #C2562F; padding: 2px 12px; line-height: 1.75; font-size: 15px; }
+    #aura-detalle .aura-demo .t { font-family: system-ui, sans-serif; font-size: 11.5px; color: #8E836E; font-style: italic; margin: 0 0 8px 14px; }
+    #aura-detalle .aura-nota { font-size: .88rem; color: #8E836E; margin-top: 12px; }
+    .aura-gratis { text-align: center; color: var(--muted); font-size: .95rem; margin: 26px auto 0; max-width: 680px; padding: 14px 18px; border: 1px dashed var(--line); border-radius: 12px; background: #fff; }
+    .aura-gratis a { font-weight: 600; }
+    #novedades .nv-nuevo { background: #e8fbf3; color: #0f7a4f; }
+    #novedades .nv-aura { background: #f6eee3; color: #a84623; }
+    @media (max-width: 900px) { .ias-grid, #aura-detalle .aura-wrap { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
 
   <header class="nav">
     <div class="container">
-      <a class="brand" href="./">
-        <img src="assets/logo-192.png" alt="Logo de StudyAI">
-        <span>StudyAI<small>por IAsparatodo</small></span>
-      </a>
+      <a class="brand-iapt" href="./">IA<b>sparatodo</b><small>StudyAI · Aura</small></a>
       <nav class="nav-links" aria-label="Menú principal">
-        <a href="#funciones">Funciones</a>
-        <a href="#novedades">Novedades</a> <a href="#aura">Aura</a> <a href="#precios">Precios</a>
+        <a href="#ias">Nuestras IAs</a>
+        <a href="#studyai">StudyAI</a>
+        <a href="#aura-detalle">Aura</a>
+        <a href="#novedades">Novedades</a>
+        <a href="#precios">Precios</a>
         <a href="#preguntas">Preguntas</a>
-        <a href="#contacto">Contacto</a>
-        <a class="btn btn-ghost btn-small" href="https://studyai-render-s2n4.onrender.com">Iniciar sesión</a>
-        <a class="btn btn-primary btn-small" href="https://studyai-render-s2n4.onrender.com/?registro=1">Crear cuenta</a>
+        <a class="btn btn-ghost btn-small" href="aura.html">Probar Aura</a>
+        <a class="btn btn-primary btn-small" href="https://studyai-render-s2n4.onrender.com">Abrir StudyAI</a>
       </nav>
     </div>
   </header>
@@ -37,39 +83,84 @@
     <section class="hero">
       <div class="container">
         <div>
-          <span class="eyebrow">Asistente de estudio con IA</span>
-          <h1>Estudia mejor, <span class="accent">entiende más</span> y llega preparado al examen.</h1>
-          <p class="lead">StudyAI te explica cualquier tema paso a paso, resuelve tus dudas, revisa tus deberes a partir de una foto y te prepara cuestionarios y exámenes de práctica. Todo en un solo sitio.</p>
+          <span class="eyebrow">IAsparatodo</span>
+          <h1>Inteligencia artificial para <span class="accent">estudiar, aprender</span> y resolver dudas.</h1>
+          <p class="lead">En IAsparatodo creamos inteligencias artificiales útiles de verdad. StudyAI es tu compañero de estudio: te explica, te organiza y te prepara para cada examen. Aura es la IA gratuita para resolver cualquier duda al momento, sin crear una cuenta.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://studyai-render-s2n4.onrender.com">Empieza gratis</a>
-            <a class="btn btn-ghost" href="#funciones">Ver qué puede hacer</a>
+            <a class="btn btn-primary" href="https://studyai-render-s2n4.onrender.com">Empieza con StudyAI</a>
+            <a class="btn btn-ghost" href="aura.html">Probar Aura gratis</a>
           </div>
-          <p class="hero-note">Sin tarjeta para el plan gratuito. Cancela tu suscripción cuando quieras.</p>
+          <p class="hero-note">StudyAI tiene un plan gratuito sin tarjeta. Aura es gratis y no necesita cuenta.</p>
         </div>
-        <div class="hero-art">
-          <img src="assets/logo.png" alt="Robot de StudyAI con birrete y un libro abierto">
-        </div>
-      </div>
-    </section>
-
-    <!-- QUÉ ES -->
-    <section id="que-es">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Qué es StudyAI</span>
-          <h2>Un profesor particular disponible a cualquier hora</h2>
-          <p>StudyAI es una aplicación web pensada para estudiantes de ESO, Bachillerato y universidad. Le escribes como a un profesor y te responde de forma clara, adaptándose a tu nivel. Funciona en el ordenador y en el móvil, sin instalar nada.</p>
+        <div class="hero-products">
+          <a class="hp-card" href="#studyai">
+            <img src="assets/logo-192.png" alt="Robot de StudyAI">
+            <div><h3>StudyAI</h3><p>Explicaciones, exámenes, agenda, repaso inteligente y un tutor por voz.</p></div>
+          </a>
+          <a class="hp-card" href="#aura-detalle">
+            <span class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>
+            <div><h3>Aura <span class="hp-tag">NUEVA</span></h3><p>La IA para todo: dudas de cualquier tema, en castellano o en catalán.</p></div>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- FUNCIONES -->
-    <section id="funciones" class="section-soft">
+    <!-- NUESTRAS IAS -->
+    <section id="ias">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">En qué te ayuda</span>
+          <span class="eyebrow">Nuestras IAs</span>
+          <h2>Dos inteligencias artificiales, cada una para lo suyo</h2>
+          <p>Usa StudyAI para estudiar y organizarte durante todo el curso, y Aura cuando solo quieras resolver una duda rápida.</p>
+        </div>
+        <div class="ias-grid">
+          <article class="ia-card">
+            <div class="ia-top">
+              <img src="assets/logo-192.png" alt="">
+              <div><h3>StudyAI</h3><p class="ia-sub">Tu compañero de estudio</p></div>
+            </div>
+            <p>Un profesor particular disponible a cualquier hora, que además conoce tus exámenes, tus notas y tu plan de estudio.</p>
+            <ul>
+              <li>Explicaciones paso a paso y deberes a partir de una foto.</li>
+              <li>Cuestionarios, exámenes de práctica y modo examen.</li>
+              <li>Agenda con deberes, horario y mochila.</li>
+              <li>Repaso inteligente, cuaderno de errores y predictor de nota.</li>
+              <li>Tutor por voz con un robot animado (Pro y Premium).</li>
+            </ul>
+            <div class="ia-actions">
+              <a class="btn btn-primary" href="https://studyai-render-s2n4.onrender.com">Empieza gratis</a>
+              <a class="btn btn-line" href="#studyai">Ver funciones</a>
+            </div>
+          </article>
+          <article class="ia-card aura">
+            <div class="ia-top">
+              <span class="ia-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>
+              <div><h3>Aura</h3><p class="ia-sub">La IA para todo</p></div>
+            </div>
+            <p>Pregunta lo que quieras y recibe una respuesta clara al momento. Sin registrarte y gratis.</p>
+            <ul>
+              <li>Matemáticas, ciencias, economía, idiomas, programación y mucho más.</li>
+              <li>Responde en castellano o en català.</li>
+              <li>Elige respuestas concisas, detalladas o técnicas.</li>
+              <li>Proyectos, biblioteca de archivos y dictado por voz.</li>
+              <li>Tus chats se guardan solo en tu navegador.</li>
+            </ul>
+            <div class="ia-actions">
+              <a class="btn btn-aura" href="aura.html">Probar Aura gratis</a>
+              <a class="btn btn-line" href="#aura-detalle">Saber más</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDYAI -->
+    <section id="studyai" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">StudyAI</span>
           <h2>Todo lo que necesitas para estudiar</h2>
-          <p>Herramientas diseñadas para entender la materia, no solo para copiar respuestas.</p>
+          <p>StudyAI está pensado para estudiantes de ESO, Bachillerato y universidad. Le escribes como a un profesor y te responde de forma clara, adaptándose a tu nivel. Funciona en el ordenador y en el móvil, sin instalar nada.</p>
         </div>
         <div class="grid-3">
           <article class="feature">
@@ -104,13 +195,14 @@
           </article>
         </div>
       </div>
+    
     </section>
 
-    <!-- CÓMO FUNCIONA -->
+    <!-- COMO FUNCIONA STUDYAI -->
     <section id="como-funciona">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Cómo funciona</span>
+          <span class="eyebrow">Cómo funciona StudyAI</span>
           <h2>Empieza en menos de un minuto</h2>
         </div>
         <div class="steps">
@@ -119,19 +211,46 @@
             <p>Regístrate gratis con tu email. No hace falta tarjeta para el plan gratuito.</p>
           </div>
           <div class="step">
-            <h3>Pregunta lo que necesites</h3>
-            <p>Escribe tu duda, sube una foto de un ejercicio o pide un cuestionario sobre el tema que estés estudiando.</p>
+            <h3>Apunta tus exámenes y deberes</h3>
+            <p>Añádelos tú o díselo al chat: «apúntame el examen de Física el 14 de enero». StudyAI te avisa y te ayuda a prepararlo.</p>
           </div>
           <div class="step">
-            <h3>Aprende y repasa</h3>
-            <p>Tus conversaciones se guardan para que puedas volver a ellas cuando repases antes del examen.</p>
+            <h3>Pregunta, practica y repasa</h3>
+            <p>Resuelve tus dudas, haz quizzes y exámenes de práctica, y repasa tus errores hasta dominarlos.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PRECIOS -->
-    <!-- novedades-studyai v1 -->
+    <!-- AURA -->
+    <section id="aura-detalle">
+      <div class="container">
+        <div class="aura-wrap">
+          <div>
+            <span class="eyebrow">Aura</span>
+            <h2>Aura, la IA para todo</h2>
+            <p>Aura es un asistente gratuito para resolver cualquier duda: deberes, matemáticas, ciencias, economía, castellano, català, programación y mucho más. No necesitas crear una cuenta: entras y preguntas.</p>
+            <ul>
+              <li>Responde en castellano o en català, según escribas.</li>
+              <li>Elige cómo quieres las respuestas: equilibradas, concisas, detalladas o técnicas.</li>
+              <li>Organiza tus chats por proyectos y guarda archivos en tu biblioteca.</li>
+              <li>Dicta por voz y escucha las respuestas en voz alta.</li>
+              <li>Tres estilos visuales: papel cálido, minimal claro y noche tecnológica.</li>
+              <li>Tus chats y tu memoria se guardan solo en tu navegador.</li>
+            </ul>
+            <a class="btn btn-aura" href="aura.html">Probar Aura gratis</a>
+            <p class="aura-nota">Gratis, hasta 30 mensajes al día. Para estudiar con exámenes, agenda, tarjetas y plan de estudio, usa StudyAI.</p>
+          </div>
+          <div class="aura-demo" aria-hidden="true">
+            <div class="q">TÚ · ¿Cómo resuelvo 2x + 3 = 7?</div>
+            <div class="t">Estuvo pensando durante 2 segundos</div>
+            <div class="r">Vamos paso a paso:<br>1. Restas 3 a los dos lados: 2x = 4<br>2. Divides entre 2: x = 2<br>Comprobación: 2 · 2 + 3 = 7.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- novedades-iasparatodo v2 -->
 <style>
 #novedades{padding:72px 20px;background:#f5f7fc;color:#0f1a3a}
 #novedades .nv-in{max-width:1120px;margin:0 auto}
@@ -148,13 +267,30 @@
 #novedades .nv-cta{margin-top:10px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 #novedades .nv-btn{display:inline-block;padding:12px 22px;border-radius:10px;background:#061344;color:#fff;text-decoration:none;font-weight:700}
 #novedades .nv-btn:hover{background:#13246b}
+#novedades .nv-btn.aura{background:#C2562F}
+#novedades .nv-btn.aura:hover{background:#A84623}
 #novedades .nv-nota{font-size:.88rem;color:#5b678f}
 </style>
 <section id="novedades">
   <div class="nv-in">
     <p class="nv-eti">Novedades</p>
-    <h2>Mucho más que un chat para estudiar</h2>
-    <p class="nv-intro">Además de explicarte cualquier tema, StudyAI te ayuda a organizarte, a repasar en el momento justo, a concentrarte y a estudiar con tus amigos. Estas son las funciones que hemos añadido.</p>
+    <h2>Lo último en StudyAI y Aura</h2>
+    <p class="nv-intro">Seguimos mejorando cada semana. Estas son las últimas novedades, y debajo tienes todo lo que StudyAI ya puede hacer por ti.</p>
+
+    <div class="nv-grupo">
+      <h3>Lo último</h3>
+      <div class="nv-grid">
+        <div class="nv-card"><h4>Aura, la IA para todo <span class="nv-tag nv-aura">Nueva</span></h4><p>Nuestra nueva IA gratuita para resolver cualquier duda, en castellano o en català, sin crear una cuenta.</p></div>
+        <div class="nv-card"><h4>StudyAI conoce tus datos <span class="nv-tag nv-nuevo">Nuevo</span></h4><p>Pregúntale «¿qué examen tengo el jueves?», «¿cuál es mi tercera tarjeta?» o «¿cuánto necesito para aprobar?» y te responde con tus datos reales.</p></div>
+        <div class="nv-card"><h4>Hace cosas por ti <span class="nv-tag nv-nuevo">Nuevo</span></h4><p>Desde el chat apunta y mueve exámenes, guarda deberes, tarjetas y notas, pone el temporizador y cambia tus ajustes.</p></div>
+        <div class="nv-card"><h4>Agenda <span class="nv-tag nv-nuevo">Nuevo</span></h4><p>Tus deberes con casillas para marcarlos, tu horario de clases y la lista de lo que tienes que llevar en la mochila mañana.</p></div>
+        <div class="nv-card"><h4>Cuaderno de errores <span class="nv-tag nv-nuevo">Nuevo</span></h4><p>Cada pregunta que fallas en un quiz se guarda sola y vuelve hasta que la dominas. Antes de cada examen te dice qué temas fallas más.</p></div>
+        <div class="nv-card"><h4>Predictor de nota <span class="nv-tag nv-nuevo">Nuevo</span></h4><p>Con tus notas, tus quizzes y lo que has estudiado, StudyAI calcula qué nota puedes sacar y cómo subirla.</p></div>
+        <div class="nv-card"><h4>Un mensaje cada día <span class="nv-tag nv-nuevo">Nuevo</span></h4><p>Si tienes un examen cerca, cada tarde te llega un aviso al móvil con qué repasar ese día.</p></div>
+        <div class="nv-card"><h4>Un robot con vida <span class="nv-tag nv-nuevo">Nuevo</span></h4><p>El robot del tutor por voz tiene más de 300 animaciones: piensa, celebra cuando aciertas y te anima cuando fallas.</p></div>
+        <div class="nv-card"><h4>Vuelve donde lo dejaste <span class="nv-tag nv-nuevo">Nuevo</span></h4><p>Al recargar la página o volver otro día, StudyAI abre el mismo chat en el que estabas.</p></div>
+      </div>
+    </div>
 
     <div class="nv-grupo">
       <h3>Organízate</h3>
@@ -212,50 +348,17 @@
       </div>
     </div>
 
-    <div class="nv-cta"><a class="nv-btn" href="https://studyai-render-s2n4.onrender.com">Probar StudyAI gratis</a><span class="nv-nota">Sin tarjeta para el plan gratuito.</span></div>
+        <div class="nv-cta"><a class="nv-btn" href="https://studyai-render-s2n4.onrender.com">Probar StudyAI gratis</a><a class="nv-btn aura" href="aura.html">Probar Aura</a><span class="nv-nota">Sin tarjeta para el plan gratuito de StudyAI. Aura no necesita cuenta.</span></div>
   </div>
 </section>
-<!-- /novedades-studyai -->
+<!-- /novedades-iasparatodo -->
 
-
-  <section id="aura">
-    <style>
-      #aura .aura-wrap{max-width:1100px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-      #aura .aura-tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
-      #aura h2{margin:0 0 12px}
-      #aura ul{margin:14px 0 22px;padding-left:20px;line-height:1.7}
-      #aura .aura-demo{border:1px solid rgba(127,127,127,.25);border-radius:16px;padding:18px;background:#FBF8F2;color:#2B2620;font-family:ui-serif,Georgia,serif;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-      #aura .aura-demo .q{font-family:ui-sans-serif,system-ui,sans-serif;font-size:13px;color:#685F51;border-left:2px solid #CBB998;padding:2px 10px;margin-bottom:12px}
-      #aura .aura-demo .r{border-left:2px solid #C2562F;padding:2px 12px;line-height:1.7;font-size:15px}
-      #aura .aura-nota{font-size:13px;opacity:.7;margin-top:10px}
-      @media (max-width:800px){#aura .aura-wrap{grid-template-columns:1fr}}
-    </style>
-    <div class="aura-wrap">
-      <div>
-        <span class="aura-tag">Nuevo en IAsparatodo</span>
-        <h2>Aura, la IA para todo</h2>
-        <p>Aura es un asistente gratuito para resolver cualquier duda: deberes, matem&aacute;ticas, ciencias, econom&iacute;a, castellano, catal&agrave;, programaci&oacute;n y mucho m&aacute;s. No necesitas crear una cuenta.</p>
-        <ul>
-          <li>Responde en castellano o en catal&agrave;.</li>
-          <li>Elige c&oacute;mo quieres las respuestas: concisas, detalladas o t&eacute;cnicas.</li>
-          <li>Organiza tus chats por proyectos y guarda tus archivos en la biblioteca.</li>
-          <li>Tus chats se guardan solo en tu navegador.</li>
-        </ul>
-        <a class="btn btn-primary" href="aura.html">Probar Aura gratis</a>
-        <p class="aura-nota">Gratis, hasta 30 mensajes al d&iacute;a. Para estudiar con ex&aacute;menes, tarjetas y plan de estudio, usa StudyAI.</p>
-      </div>
-      <div class="aura-demo" aria-hidden="true">
-        <div class="q">T&Uacute; &middot; &iquest;C&oacute;mo resuelvo 2x + 3 = 7?</div>
-        <div class="r">Vamos paso a paso:<br>1. Restas 3 a los dos lados: 2x = 4<br>2. Divides entre 2: x = 2<br>Comprobaci&oacute;n: 2&middot;2 + 3 = 7.</div>
-      </div>
-    </div>
-  </section>
-
-<section id="precios" class="section-soft">
+    <!-- PRECIOS -->
+    <section id="precios" class="section-soft">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Precios</span>
-          <h2>Un plan para cada estudiante</h2>
+          <h2>Un plan de StudyAI para cada estudiante</h2>
           <p>Empieza gratis y mejora tu plan solo si lo necesitas. Sin permanencia.</p>
         </div>
         <div class="pricing">
@@ -267,6 +370,7 @@
               <li>150 mensajes al mes</li>
               <li>20 búsquedas web</li>
               <li>5 imágenes o fotos</li>
+              <li>Agenda, calendario de exámenes y cuaderno de errores</li>
               <li class="no">Tutor por voz</li>
             </ul>
             <a class="btn btn-outline" href="https://studyai-render-s2n4.onrender.com">Empezar gratis</a>
@@ -279,7 +383,7 @@
               <li>1.000 mensajes al mes</li>
               <li>100 búsquedas web</li>
               <li>20 imágenes o fotos</li>
-              <li>Tutor por voz</li>
+              <li>Tutor por voz con el robot animado</li>
             </ul>
             <a class="btn btn-outline" href="https://studyai-render-s2n4.onrender.com">Elegir Pro</a>
           </div>
@@ -292,12 +396,13 @@
               <li>3.000 mensajes al mes</li>
               <li>150 búsquedas web</li>
               <li>50 imágenes o fotos</li>
-              <li>Tutor por voz</li>
+              <li>Tutor por voz con el robot animado</li>
             </ul>
             <a class="btn btn-primary" href="https://studyai-render-s2n4.onrender.com">Elegir Premium</a>
           </div>
         </div>
         <p class="pricing-note">Precios con IVA incluido. Las suscripciones se renuevan cada mes y puedes cancelarlas en cualquier momento desde tu cuenta. Las fotos de deberes que subes cuentan dentro del límite de imágenes.</p>
+        <p class="aura-gratis"><strong>Aura es gratis:</strong> hasta 30 mensajes al día, sin cuenta y sin tarjeta. <a href="aura.html">Probar Aura</a></p>
       </div>
     </section>
 
@@ -310,12 +415,20 @@
         </div>
         <div class="faq">
           <details>
+            <summary>¿Qué diferencia hay entre StudyAI y Aura?</summary>
+            <p>StudyAI es tu compañero de estudio para todo el curso: necesita una cuenta y guarda tus exámenes, deberes, notas, tarjetas y progreso para ayudarte a prepararte. Aura es una IA gratuita para resolver dudas rápidas de cualquier tema, sin cuenta; tus chats se quedan solo en tu navegador.</p>
+          </details>
+          <details>
+            <summary>¿Aura es gratis de verdad?</summary>
+            <p>Sí. Puedes enviar hasta 30 mensajes al día sin crear una cuenta y sin tarjeta. Si llegas al límite, podrás seguir al día siguiente.</p>
+          </details>
+          <details>
             <summary>¿StudyAI hace los deberes por mí?</summary>
             <p>StudyAI está pensado para ayudarte a entender: te explica los pasos, te pone ejemplos y te propone ejercicios para practicar. Te recomendamos usarlo para aprender, no para copiar.</p>
           </details>
           <details>
             <summary>¿Las respuestas son siempre correctas?</summary>
-            <p>La inteligencia artificial puede equivocarse. Usa StudyAI como apoyo y contrasta la información importante con tus apuntes, tu libro o tu profesor, sobre todo antes de un examen.</p>
+            <p>La inteligencia artificial puede equivocarse. Usa StudyAI y Aura como apoyo y contrasta la información importante con tus apuntes, tu libro o tu profesor, sobre todo antes de un examen.</p>
           </details>
           <details>
             <summary>¿Puedo cancelar mi suscripción cuando quiera?</summary>
@@ -323,15 +436,15 @@
           </details>
           <details>
             <summary>¿Cómo se realizan los pagos?</summary>
-            <p>Los pagos se procesan de forma segura a través de Stripe. StudyAI no ve ni guarda los datos de tu tarjeta.</p>
+            <p>Los pagos se procesan de forma segura a través de Stripe. No vemos ni guardamos los datos de tu tarjeta.</p>
           </details>
           <details>
-            <summary>¿Qué edad hay que tener para usar StudyAI?</summary>
+            <summary>¿Qué edad hay que tener?</summary>
             <p>Debes tener al menos 14 años. Si tienes menos, necesitas el permiso de tu padre, madre o tutor legal. Para contratar un plan de pago debes ser mayor de edad o contar con su autorización.</p>
           </details>
           <details>
             <summary>¿Qué pasa con mis datos y mis conversaciones?</summary>
-            <p>Solo usamos tus datos para que StudyAI funcione. No los vendemos a nadie. Puedes consultar todos los detalles en nuestra <a href="privacidad.html">Política de privacidad</a>.</p>
+            <p>Solo usamos tus datos para que StudyAI y Aura funcionen. No los vendemos a nadie. Puedes consultar todos los detalles en nuestra <a href="privacidad.html">Política de privacidad</a>.</p>
           </details>
         </div>
       </div>
@@ -343,12 +456,12 @@
         <div class="contact">
           <div>
             <h2>¿Hablamos?</h2>
-            <p>Si tienes dudas, problemas con tu cuenta o tu suscripción, o quieres proponernos una idea, escríbenos. Respondemos normalmente en 1 o 2 días laborables.</p>
+            <p>Si tienes dudas sobre StudyAI o Aura, problemas con tu cuenta o tu suscripción, o quieres proponernos una idea, escríbenos. Respondemos normalmente en 1 o 2 días laborables.</p>
           </div>
           <div class="contact-box">
             <p>Correo de soporte</p>
             <a class="mail" href="mailto:support.contact.studyai@gmail.com">support.contact.studyai@gmail.com</a>
-            <p style="margin-top:16px"><a class="btn btn-primary btn-small" href="mailto:support.contact.studyai@gmail.com?subject=Consulta%20sobre%20StudyAI">Enviar un correo</a></p>
+            <p style="margin-top:16px"><a class="btn btn-primary btn-small" href="mailto:support.contact.studyai@gmail.com?subject=Consulta%20sobre%20IAsparatodo">Enviar un correo</a></p>
           </div>
         </div>
       </div>
@@ -359,14 +472,14 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="./"><img src="assets/logo-192.png" alt=""><span>StudyAI<small>por IAsparatodo</small></span></a>
-          <p style="margin-top:12px">Un asistente de estudio con inteligencia artificial para aprender mejor, a tu ritmo.</p>
+          <a class="brand-iapt" href="./">IA<b>sparatodo</b><small>StudyAI · Aura</small></a>
+          <p style="margin-top:12px">Inteligencia artificial para estudiar, aprender y resolver dudas, a tu ritmo.</p>
         </div>
         <div>
-          <h4>Producto</h4>
+          <h4>Nuestras IAs</h4>
           <a href="https://studyai-render-s2n4.onrender.com">Abrir StudyAI</a>
-          <a href="aura.html">Aura</a>
-          <a href="#funciones">Funciones</a>
+          <a href="aura.html">Abrir Aura</a>
+          <a href="#novedades">Novedades</a>
           <a href="#precios">Precios</a>
           <a href="#preguntas">Preguntas frecuentes</a>
         </div>
@@ -379,7 +492,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 IAsparatodo · StudyAI. Todos los derechos reservados.</span>
+        <span>© 2026 IAsparatodo · StudyAI · Aura. Todos los derechos reservados.</span>
         <span>Hecho en España</span>
       </div>
     </div>
