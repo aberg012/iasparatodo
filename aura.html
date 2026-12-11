@@ -1859,5 +1859,61 @@
       checkEngineHealth();
     })();
   </script>
+
+<script>
+(function() {
+  function ensureSidebarNav() {
+    const wrap = document.querySelector(".new-chat-wrap");
+    if (!wrap || document.getElementById("sidebarOriginalNavPersistent")) return;
+
+    const existing = wrap.querySelector(".sidebar-original-nav");
+    if (existing) {
+      existing.id = "sidebarOriginalNavPersistent";
+      existing.style.display = "flex";
+      return;
+    }
+
+    const nav = document.createElement("div");
+    nav.id = "sidebarOriginalNavPersistent";
+    nav.className = "sidebar-original-nav";
+    nav.style.cssText = "display:flex; flex-direction:column; gap:5px; margin:2px 0;";
+    nav.innerHTML = `
+      <button type="button" class="btn btn-sm active" id="btnNavChat" style="justify-content:flex-start; gap:8px; text-align:left;">
+        <span>💬</span><span>Chat</span>
+      </button>
+      <button type="button" class="btn btn-sm" id="btnOpenLibrary" style="justify-content:flex-start; gap:8px; text-align:left;">
+        <span>📚</span><span>Biblioteca</span>
+      </button>
+      <button type="button" class="btn btn-sm" id="btnOpenImageGen" style="justify-content:flex-start; gap:8px; text-align:left;">
+        <span>🎨</span><span>Generar imagen</span>
+      </button>
+    `;
+
+    const searchInput = wrap.querySelector("#historySearch");
+    if (searchInput) {
+      wrap.insertBefore(nav, searchInput);
+    } else {
+      wrap.appendChild(nav);
+    }
+
+    const libModal = document.getElementById("libraryModal");
+    const imgModal = document.getElementById("imageGenModal");
+    nav.querySelector("#btnNavChat").onclick = () => {
+      if (libModal) libModal.classList.remove("open");
+      if (imgModal) imgModal.classList.remove("open");
+    };
+    nav.querySelector("#btnOpenLibrary").onclick = () => {
+      if (libModal) libModal.classList.add("open");
+    };
+    nav.querySelector("#btnOpenImageGen").onclick = () => {
+      if (imgModal) imgModal.classList.add("open");
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", ensureSidebarNav);
+  setTimeout(ensureSidebarNav, 300);
+})();
+</script>
+
 </body>
 </html>
