@@ -1859,5 +1859,112 @@
       checkEngineHealth();
     })();
   </script>
+
+<script>
+(function() {
+  if (window.__auraNaturalRepliesV2) return;
+  window.__auraNaturalRepliesV2 = true;
+
+  const origFetch = window.fetch.bind(window);
+
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function naturalOfflineReply(userText, tone) {
+    const clean = (userText || "").trim();
+    const low = clean.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const formal = tone && low.includes("formal");
+    const prefix = formal ? "De acuerdo. " : "";
+
+    if (!clean) {
+      return prefix + "¿En qué te puedo ayudar hoy? Cuéntame qué tienes en mente o pídemelo directamente.";
+    }
+
+    if (/^(hola|buenas|hey|hol|ola|buenos dias|buenas tardes|buenas noches)[!?.]*$/i.test(low)) {
+      return prefix + pick([
+        "¡Hola! Todo listo por aquí. ¿En qué trabajamos o qué necesitas hoy?",
+        "¡Buenas! Aquí estoy, sin depender de servidores externos. ¿Qué hacemos?",
+        "¡Hola! Dime qué necesitas: ideas, código, resolver dudas o crear una imagen."
+      ]);
+    }
+
+    if (/^(que tal|como estas|como andas|todo bien)[?!.]*$/i.test(low)) {
+      return prefix + pick([
+        "¡Todo bien por aquí, lista para ayudarte! ¿Qué tal vas tú y en qué te echo una mano?",
+        "Todo en orden y funcionando. ¿Qué tienes entre manos hoy?",
+        "¡Muy bien! ¿En qué quieres que nos pongamos ahora?"
+      ]);
+    }
+
+    if (low.includes("gracias") || low.includes("vale") || low.includes("perfecto") || low.includes("genial")) {
+      return prefix + pick([
+        "¡A ti! Si quieres seguir afinando algo o probar otra cosa, aquí sigo.",
+        "Perfecto. ¿Seguimos con eso o pasamos a otra idea?",
+        "Genial. Dime cómo quieres continuar."
+      ]);
+    }
+
+    if (low.includes("codigo") || low.includes("python") || low.includes("html") || low.includes("javascript") || low.includes("css") || low.includes("script")) {
+      return prefix + "Si me dices exactamente qué lenguaje usas y qué comportamiento quieres lograr con «" + clean + "», te preparo el código listo para probar.";
+    }
+
+    if (low.includes("imagen") || low.includes("foto") || low.includes("dibuja") || low.includes("paisaje")) {
+      return prefix + "Puedes abrir «Generar imagen» en la barra lateral y describir «" + clean + "» para crearla y guardarla en tu biblioteca. Si quieres, también puedo ayudarte a afinar la descripción.";
+    }
+
+    if (low.startsWith("explica") || low.startsWith("que es") || low.startsWith("como funciona") || low.includes("resumen")) {
+      return prefix + "Sobre «" + clean + "»: lo más práctico es verlo por partes, empezar por lo esencial y luego bajar al detalle. ¿Qué punto quieres que desarrolle primero?";
+    }
+
+    return prefix + pick([
+      "Me parece buen punto lo de «" + clean + "». ¿Quieres que lo desarrolle paso a paso, te dé ejemplos o busquemos alternativas?",
+      "Claro, veamos «" + clean + "». Dime qué resultado buscas exactamente y lo armamos.",
+      "Entendido con «" + clean + "». ¿Por qué parte te gustaría empezar?"
+    ]);
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const isLocal8000 = url.includes("127.0.0.1:8000") || url.includes("localhost:8000");
+
+    if (isLocal8000) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 1200);
+        const res = await origFetch(input, Object.assign({}, init, { signal: ctrl.signal }));
+        clearTimeout(timer);
+        if (res.ok) return res;
+      } catch (_) {}
+
+      let promptText = "";
+      let toneVal = "Natural";
+      try {
+        if (init && init.body) {
+          const parsed = JSON.parse(init.body);
+          promptText = parsed.message || parsed.prompt || parsed.text || "";
+          toneVal = parsed.tone || toneVal;
+        }
+      } catch (_) {}
+
+      const replyText = naturalOfflineReply(promptText, toneVal);
+      return new Response(JSON.stringify({
+        reply: replyText,
+        response: replyText,
+        message: replyText,
+        content: replyText,
+        choices: [{ message: { content: replyText } }],
+        offline_mode: true
+      }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+
+    return origFetch(input, init);
+  };
+})();
+</script>
+
 </body>
 </html>
